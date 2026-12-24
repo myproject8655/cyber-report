@@ -1,4 +1,4 @@
 export const data = {
   siteName: "Cyber Report",
-  contactPhone: "+91 0000000000",
+  contactPhone: "+919889732365",
 };
