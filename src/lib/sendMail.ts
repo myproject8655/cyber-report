@@ -5,7 +5,7 @@ const OAuth2 = google.auth.OAuth2;
 
 const oauth2Client = new OAuth2(
     process.env.GMAIL_CLIENT_ID,
-    process.env.GMAIL_CLIENT_SECRETE,
+    process.env.GMAIL_CLIENT_SECRET,
     "https://developers.google.com/oauthplayground"
 );
   oauth2Client.setCredentials({
@@ -21,7 +21,7 @@ const createTransporter = async () => {
       user: process.env.EMAIL,
       accessToken,
       clientId: process.env.GMAIL_CLIENT_ID,
-      clientSecret: process.env.GMAIL_CLIENT_SECRETE,
+      clientSecret: process.env.GMAIL_CLIENT_SECRET,
       refreshToken: process.env.GMAIL_REFRESH_TOKEN,
     },
     tls: {
@@ -38,6 +38,7 @@ export const sendMail = async (mailOptions: SendMailOptions) => {
     await emailTransporter.sendMail(mailOptions);
     console.log("mail sent successfully");
   } catch (error) {
-    console.log("error sending mail :", error);
-  }
+  console.error("Error sending mail:", error);
+  throw error;
+} 
 };
