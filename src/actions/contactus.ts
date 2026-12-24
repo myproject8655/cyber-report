@@ -40,7 +40,7 @@ export async function sendContactForm(
     // Configure email data
     const mailOptions = {
       from: `<${process.env.EMAIL}>`,
-      to: process.env.EMAIL_RECIPIENT || process.env.EMAIL, // Where you want to receive submissions
+      to: process.env.RECIPIENT_EMAIL || process.env.EMAIL, // Where you want to receive submissions
       replyTo: email, // Set reply-to as the submitter's email
       subject: `New Contact Form: ${subject}`,
       text: `
