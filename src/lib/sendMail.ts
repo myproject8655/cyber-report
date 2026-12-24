@@ -13,13 +13,17 @@ const oauth2Client = new OAuth2(
   });
 const createTransporter = async () => {
 
-  const accessToken = await oauth2Client.getAccessToken();
+  const { token } = await oauth2Client.getAccessToken();
+
+if (!token) {
+  throw new Error("Gmail access token not generated");
+}
   const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
       type: "OAuth2",
       user: process.env.EMAIL,
-      accessToken,
+      accessToken: token,
       clientId: process.env.GMAIL_CLIENT_ID,
       clientSecret: process.env.GMAIL_CLIENT_SECRET,
       refreshToken: process.env.GMAIL_REFRESH_TOKEN,
